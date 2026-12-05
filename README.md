@@ -1,4 +1,4 @@
-# This fork for latest version of KSU-N and added SUSFS (soon)
+# This fork for latest version of KSU-N
 
 ## Build instructions:
 
@@ -12,6 +12,8 @@ https://source.android.com/docs/setup/start/requirements
 2. Properly clone repository with submodules (KernelSU and toolchains)
 
 ```git clone --recurse-submodules https://github.com/Android-Artisan/android_kernel_samsung_exynos9820.git```
+```git clone --recurse-submodules https://github.com/JetomoJetick/JetROM-Kernel-Exynos9820.git```
+
 
 3. Build for your device without CCache and with KSU
 
@@ -24,6 +26,7 @@ https://source.android.com/docs/setup/start/requirements
 4. Fetch the flashable zip of the kernel that was just compiled
 
 ```build/out/[your_device]/ArtisanKRNL...zip```
+```build/out/[your_device]/JetKRNL...zip```
 
 5. Flash it using a supported recovery like TWRP either using the install function or ADB Sideload
 
