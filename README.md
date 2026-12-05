@@ -1,4 +1,4 @@
-# This fork for latest version of KSU-N
+# This fork for latest version of KSU-N and added SUSFS (soon)
 
 ## Build instructions:
 
