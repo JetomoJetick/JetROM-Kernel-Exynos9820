@@ -671,6 +671,8 @@ struct bpf_prog_aux {
 	void *jit_data; /* JIT specific data. arch dependent */
 	struct bpf_jit_poke_descriptor *poke_tab;
 	u32 size_poke_tab;
+	struct latch_tree_node ksym_tnode;
+	struct list_head ksym_lnode;
 	struct bpf_ksym ksym;
 	const struct bpf_prog_ops *ops;
 	struct bpf_map **used_maps;
@@ -806,6 +808,8 @@ struct bpf_array {
 	struct bpf_map map;
 	u32 elem_size;
 	u32 index_mask;
+	enum bpf_prog_type owner_prog_type;
+	bool owner_jited;
 	struct bpf_array_aux *aux;
 	union {
 		char value[0] __aligned(8);
