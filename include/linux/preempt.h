@@ -325,4 +325,14 @@ static inline void preempt_notifier_init(struct preempt_notifier *notifier,
 
 #endif
 
+static __always_inline void migrate_disable(void)
+{
+	preempt_disable();
+}
+
+static __always_inline void migrate_enable(void)
+{
+	preempt_enable();
+}
+
 #endif /* __LINUX_PREEMPT_H */
