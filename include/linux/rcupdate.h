@@ -926,3 +926,12 @@ static inline notrace void rcu_read_unlock_sched_notrace(void)
 
 
 #endif /* __LINUX_RCUPDATE_H */
+
+#ifndef rcu_replace_pointer
+#define rcu_replace_pointer(rcu_ptr, ptr, c) \
+({ \
+	typeof(ptr) __tmp = rcu_dereference_protected((rcu_ptr), (c)); \
+	rcu_assign_pointer((rcu_ptr), (ptr)); \
+	__tmp; \
+})
+#endif

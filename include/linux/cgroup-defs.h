@@ -8,7 +8,7 @@
 #ifndef _LINUX_CGROUP_DEFS_H
 #define _LINUX_CGROUP_DEFS_H
 
-#include <linux/limits.h>
+#include <uapi/linux/limits.h>
 #include <linux/list.h>
 #include <linux/idr.h>
 #include <linux/wait.h>

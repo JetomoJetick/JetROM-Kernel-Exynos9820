@@ -1,3 +1,6 @@
+#ifndef SHA_MESSAGE_BYTES
+#define SHA_MESSAGE_BYTES 64
+#endif
 /*
  *	IPv6 Address [auto]configuration
  *	Linux INET6 implementation

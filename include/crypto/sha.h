@@ -5,6 +5,8 @@
 
 #ifndef _CRYPTO_SHA_H
 #define _CRYPTO_SHA_H
+#define SHA_MESSAGE_BYTES 64
+#define SHA_WORKSPACE_WORDS 16
 
 #include <linux/types.h>
 

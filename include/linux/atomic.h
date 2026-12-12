@@ -1081,4 +1081,18 @@ static inline long long atomic64_fetch_andnot_release(long long i, atomic64_t *v
 
 #include <asm-generic/atomic-long.h>
 
+#ifndef atomic64_fetch_add_unless
+static inline long long atomic64_fetch_add_unless(atomic64_t *v, long long a, long long u)
+{
+	long long c = atomic64_read(v);
+
+	do {
+		if (unlikely(c == u))
+			break;
+	} while (!atomic64_try_cmpxchg(v, &c, c + a));
+
+	return c;
+}
+#endif
+
 #endif /* _LINUX_ATOMIC_H */

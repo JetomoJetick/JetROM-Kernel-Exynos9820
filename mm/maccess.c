@@ -252,3 +252,9 @@ long strnlen_unsafe_user(const void __user *unsafe_addr, long count)
 
 	return ret;
 }
+
+long strncpy_from_user_nofault(char *dst, const void __user *unsafe_addr, long count)
+{
+	return strncpy_from_unsafe_user(dst, unsafe_addr, count);
+}
+EXPORT_SYMBOL_GPL(strncpy_from_user_nofault);

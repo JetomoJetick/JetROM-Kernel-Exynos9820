@@ -4601,4 +4601,6 @@ do {								\
 		atomic_long_add((VAL), &(DEV)->stats.__##FIELD)
 #define DEV_STATS_READ(DEV, FIELD) atomic_long_read(&(DEV)->stats.__##FIELD)
 
+int bpf_xdp_link_attach(const union bpf_attr *attr, struct bpf_prog *prog);
+
 #endif	/* _LINUX_NETDEVICE_H */
