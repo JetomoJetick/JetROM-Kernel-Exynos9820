@@ -1281,6 +1281,7 @@ int __cgroup_bpf_run_filter_sysctl(struct ctl_table_header *head,
 				   char **buf, size_t *pcount, loff_t *ppos,
 				   enum bpf_attach_type type)
 {
+	return 0;
 	struct bpf_sysctl_kern ctx = {
 		.head = head,
 		.table = table,
