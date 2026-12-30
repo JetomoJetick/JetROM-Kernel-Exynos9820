@@ -14,14 +14,12 @@ jobs:
     steps:
       - name: Checkout kernel repository
         uses: actions/checkout@v4
-        with:
-          submodules: recursive
 
       - name: Update KernelSU-Next submodule to latest legacy
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@github.com"
-          git submodule update --remote --merge KernelSU-Next
+          git submodule update --init --depth 1 --remote KernelSU-Next
           if ! git diff --quiet KernelSU-Next; then
             NEW_SHA=$(git -C KernelSU-Next rev-parse --short HEAD)
             git add KernelSU-Next
