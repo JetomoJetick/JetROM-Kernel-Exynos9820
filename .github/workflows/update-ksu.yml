@@ -1,0 +1,32 @@
+name: Update KernelSU-Next (legacy)
+
+on:
+  schedule:
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-ksu:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout kernel repository
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Update KernelSU-Next submodule to latest legacy
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@github.com"
+          git submodule update --remote --merge KernelSU-Next
+          if ! git diff --quiet KernelSU-Next; then
+            NEW_SHA=$(git -C KernelSU-Next rev-parse --short HEAD)
+            git add KernelSU-Next
+            git commit -m "KernelSU-Next: Update to legacy @ ${NEW_SHA}"
+            git push
+          else
+            echo "KernelSU-Next is already up to date."
+          fi

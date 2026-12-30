@@ -130,6 +130,19 @@ fi
 
 if [[ "$KSU_OPTION" == "y" ]]; then
     KSU=ksu.config
+    KSU_REPO="https://github.com"
+    KSU_PATH="KernelSU-Next/KernelSU-Next"
+    [[ ! -d "KernelSU-Next/.git" ]] && git submodule update --init --recursive KernelSU-Next
+    if [[ -d "KernelSU-Next/.git" ]]; then
+        LOCAL_KSU=$(git -C KernelSU-Next rev-parse HEAD 2>/dev/null)
+        REMOTE_KSU=$(git ls-remote "${KSU_REPO}/${KSU_PATH}.git" refs/heads/legacy 2>/dev/null | awk '{print $1}')
+        if [[ -n "$REMOTE_KSU" && "$LOCAL_KSU" != "$REMOTE_KSU" ]]; then
+            echo "Updating KernelSU-Next (legacy): ${LOCAL_KSU:0:8} -> ${REMOTE_KSU:0:8}"
+            git -C KernelSU-Next fetch "${KSU_REPO}/${KSU_PATH}.git" legacy && git -C KernelSU-Next checkout FETCH_HEAD
+        else
+            echo "KernelSU-Next (legacy) is up-to-date (${LOCAL_KSU:0:8})"
+        fi
+    fi
 fi
 
 rm -rf build/out/$MODEL
