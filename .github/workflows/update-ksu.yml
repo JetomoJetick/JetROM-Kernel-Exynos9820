@@ -19,12 +19,13 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@github.com"
-          git config -f .gitmodules submodule.KernelSU-Next.branch legacy
-          git submodule sync KernelSU-Next
-          git submodule update --init --depth 1 --remote KernelSU-Next
-          if ! git diff --quiet KernelSU-Next .gitmodules; then
+          git submodule init KernelSU-Next
+          git submodule update --depth 1 KernelSU-Next
+          git -C KernelSU-Next fetch --depth 1 origin legacy:refs/remotes/origin/legacy
+          git -C KernelSU-Next checkout -B legacy origin/legacy
+          if ! git diff --quiet KernelSU-Next; then
             NEW_SHA=$(git -C KernelSU-Next rev-parse --short HEAD)
-            git add KernelSU-Next .gitmodules
+            git add KernelSU-Next
             git commit -m "KernelSU-Next: Update to legacy @ ${NEW_SHA}"
             git push
           else
