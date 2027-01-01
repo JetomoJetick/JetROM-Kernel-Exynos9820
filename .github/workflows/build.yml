@@ -3,6 +3,9 @@ name: Build JetKRNL
 on:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-24.04
@@ -44,8 +47,24 @@ jobs:
         run: |
           ./build.sh -m ${{ matrix.target }} -k y -r n
 
+      - name: Rename kernel zip for static release URL
+        run: |
+          ZIP_FILE=$(ls build/out/${{ matrix.target }}/*.zip | head -n 1)
+          cp "$ZIP_FILE" "build/out/${{ matrix.target }}/JetKRNL-${{ matrix.target }}-latest.zip"
+          echo "=== KERNEL OTA INFO ==="
+          echo "Original: $(basename "$ZIP_FILE")"
+          echo "MD5: $(md5sum "build/out/${{ matrix.target }}/JetKRNL-${{ matrix.target }}-latest.zip" | awk '{print $1}')"
+          echo "Size: $(stat -c%s "build/out/${{ matrix.target }}/JetKRNL-${{ matrix.target }}-latest.zip")"
+
       - name: Upload artifact (${{ matrix.target }})
         uses: actions/upload-artifact@v4
         with:
           name: kernel-${{ matrix.target }}
-          path: build/out/${{ matrix.target }}/*.zip
+          path: build/out/${{ matrix.target }}/JetKRNL-*.zip
+
+      - name: Publish to GitHub Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: JetKRNL Latest
+          files: build/out/${{ matrix.target }}/JetKRNL-${{ matrix.target }}-latest.zip
